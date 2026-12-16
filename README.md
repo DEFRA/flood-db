@@ -61,6 +61,15 @@ mvn -Denvironment=rds liquibase:clearCheckSums -f ${DB_REPO_DIRECTORY}/database/
 ```
 2. Run the Jenkins update job
 
+The `4.11.0-1` telemetry history SQL was updated after it was applied. Before
+deploying `4.11.0-2` to an existing environment, clear the Liquibase checksums
+using the procedure above; otherwise validation fails before the replacement
+function is installed.
+
+The telemetry history regression test can be run with
+`psql -X -f database/flooddev/u_flood/4.11.0/tests/telemetry_history.sql`
+against an empty, disposable PostgreSQL database using a role that can create roles.
+
 ## Create database (local)
 
 Use the instructions in the [Docker README](database/flooddev/u_flood/setup/docker/README.md) to create a local containerised database from a

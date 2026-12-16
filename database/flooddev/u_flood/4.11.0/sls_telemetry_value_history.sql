@@ -62,9 +62,10 @@ BEGIN
         FROM pg_inherits i
         JOIN pg_class c ON c.oid = i.inhrelid
         WHERE i.inhparent = 'u_flood.sls_telemetry_value_history'::regclass
-        AND (to_date(right(c.relname, 7), 'YYYY_MM') + INTERVAL '1 month') AT TIME ZONE 'utc' <= _retain_from
     LOOP
-        EXECUTE format('DROP TABLE u_flood.%I', _partition);
+        IF (to_date(right(_partition, 7), 'YYYY_MM') + INTERVAL '1 month') AT TIME ZONE 'utc' <= _retain_from THEN
+            EXECUTE format('DROP TABLE u_flood.%I', _partition);
+        END IF;
     END LOOP;
 
     -- Trims the part of the oldest remaining month that has passed 3 years.

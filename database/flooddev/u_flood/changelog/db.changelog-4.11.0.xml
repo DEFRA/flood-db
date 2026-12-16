@@ -7,4 +7,7 @@ xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liqui
 	<changeSet author="LeeGordon83" id="4.11.0-1">
 		<sqlFile path="./4.11.0/sls_telemetry_value_history.sql" splitStatements="false"/>
 	</changeSet>
+	<changeSet author="LeeGordon83" id="4.11.0-2">
+		<sqlFile path="./4.11.0/update_telemetry_history.sql" splitStatements="false"/>
+	</changeSet>
 </databaseChangeLog>
