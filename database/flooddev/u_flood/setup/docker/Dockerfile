@@ -1,4 +1,4 @@
-FROM postgis/postgis:15-3.5
+FROM postgis/postgis:15-3.6
 ENV PATH=${PATH}:/scripts
 COPY docker/db_setup.sh /docker-entrypoint-initdb.d/db_setup.sh
 WORKDIR /db-init-scripts
